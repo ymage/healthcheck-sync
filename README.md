@@ -86,7 +86,7 @@ Signing keys are never in this repository. `tools/mock_server.py` is a stdlib-on
 
 ## Privacy in one paragraph
 
-The app reads only what you allow in Health Connect and sends it over HTTPS to the Nextcloud you paired, using the token you created. No other server, no analytics, no crash reporting, no ads. Settings, the sync log and the encrypted token stay on the phone. Unpair in Settings and the token is wiped; revoke permissions in Health Connect to stop reads.
+The app reads only what you allow in Health Connect and sends it to the Nextcloud you paired, using the token you created, over HTTPS unless you allow plain http for a server on your local network. No other server, no analytics, no crash reporting, no ads. Settings, the sync log and the encrypted token stay on the phone. Unpair in Settings and the token is wiped; revoke permissions in Health Connect to stop reads.
 
 ## Deutsch (kurz)
 
