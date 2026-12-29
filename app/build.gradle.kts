@@ -76,6 +76,8 @@ dependencies {
     implementation("io.github.zxing-cpp:android:3.2.2")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     debugImplementation("androidx.compose.ui:ui-tooling")
+    // version floor: connect-client brings an older Guava with a known vulnerability
+    constraints { implementation("com.google.guava:guava:33.7.2-android") }
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20260719")
