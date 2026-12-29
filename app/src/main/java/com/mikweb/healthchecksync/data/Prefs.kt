@@ -55,6 +55,7 @@ class Prefs private constructor(private val ctx: Context) {
         return try { open() } catch (e: Exception) {
             // keystore keys lost (restore, OS bug): start clean, the user pairs again
             ctx.deleteSharedPreferences("secure")
+            sp.edit().remove("unsafeLan").apply()
             open()
         }
     }
