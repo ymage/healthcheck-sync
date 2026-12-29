@@ -162,7 +162,10 @@ class HcReader(context: Context, private val client: HealthConnectClient) {
     }
 
     private suspend fun workouts(recs: List<ExerciseSessionRecord>, metrics: Set<Metric>): List<WorkoutItem> {
-        val granted = grantedPermissions()
+        // a type the user switched off is not read, not even as a workout detail
+        val off = Metric.entries.filter { it !in metrics }.flatMap { HcPermissions.readPermission(it) }.toMutableSet()
+        if (Metric.ACTIVE_KCAL !in metrics) off += HealthPermission.getReadPermission(TotalCaloriesBurnedRecord::class)
+        val granted = grantedPermissions() - off
         val out = ArrayList<WorkoutItem>(recs.size)
         for (r in recs) {
             val range = TimeRangeFilter.between(r.startTime, r.endTime)
