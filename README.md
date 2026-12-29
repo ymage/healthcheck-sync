@@ -12,7 +12,7 @@ Why an app: Health Connect's scheduled export only goes to Google Drive or Dropb
 * Pairing by QR code, link or manual entry. Token kept in `EncryptedSharedPreferences`.
 * HTTPS only (an opt-in switch allows plain http for private LAN addresses).
 * WorkManager every 1-24 h (default 6 h) + "Sync now"; first run backfills 30 days (max 45, see Limits); later runs re-send the last 2 days; the cursor moves only when the server accepted the data.
-* Home ring, freshness per data type, log of the last 50 syncs with plain-language errors, EN / DE / IT, dark and light.
+* Home ring, freshness per data type, log of the last 50 syncs with plain-language errors, EN / DE / IT / FR, dark and light.
 * **No analytics, no telemetry, no ads, no network calls except to the server you pair.**
 * License: AGPL-3.0-or-later. Protocol: `android-sync-contract` v1 of the Health Check repo (`docs/server-notes.md` lists what the app sends).
 

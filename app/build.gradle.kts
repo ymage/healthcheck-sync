@@ -48,7 +48,7 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    androidResources { localeFilters += listOf("en", "de", "it") }
+    androidResources { localeFilters += listOf("en", "de", "it", "fr") }
     buildFeatures { compose = true; buildConfig = true }
     testOptions { unitTests.isReturnDefaultValues = true }
     lint { abortOnError = false }

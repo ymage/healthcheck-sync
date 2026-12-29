@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Health Check Sync</string>
+    <string name="tab_home">État</string>
+    <string name="tab_log">Journal</string>
+    <string name="tab_settings">Réglages</string>
+    <string name="btn_close">Fermer</string>
+    <string name="btn_cancel">Annuler</string>
+    <string name="btn_continue">Continuer</string>
+    <string name="btn_grant">Autoriser l’accès</string>
+
+    <string name="onb_title">Vos données de santé vont uniquement sur votre propre serveur</string>
+    <string name="onb_lead">Health Check Sync lit vos données Santé Connect et les envoie à l’application Health Check de votre propre Nextcloud.</string>
+    <string name="onb_1">Rien n’est envoyé à nous ni à un tiers : pas de compte, pas d’analyse, pas de publicité. Le seul serveur contacté est celui que vous associez.</string>
+    <string name="onb_2">La synchronisation se fait toute seule, toutes les quelques heures, en arrière-plan. Vous pouvez aussi toucher « Synchroniser ».</string>
+    <string name="onb_3">L’application ne fait que lire. Elle n’écrit jamais dans Santé Connect. Vous choisissez les types de données qu’elle peut voir.</string>
+    <string name="set_privacy">Politique de confidentialité</string>
+    <string name="privacy_title">Politique de confidentialité</string>
+    <string name="privacy_body">Health Check Sync lit les types de données Santé Connect que vous autorisez (pas, distance, calories actives, calories totales, étages, fréquence cardiaque, fréquence cardiaque au repos, variabilité de la fréquence cardiaque, oxygène dans le sang, VO2 max, poids, masse grasse, tension artérielle, glycémie, sommeil et séances d’exercice) et les envoie au serveur Nextcloud que vous avez associé, et à aucune autre adresse. Elles transitent en HTTPS, sauf si vous activez le « réseau local non sécurisé » pour utiliser HTTP avec un serveur de votre réseau local.\n\nChaque envoi inclut aussi le fabricant et le modèle de votre téléphone, la version d’Android et la version de l’application. Les séances d’exercice incluent le titre qui leur a été donné.\n\nL’application n’a ni analyse, ni suivi, ni publicité, ni serveur du développeur. Le jeton d’accès est stocké chiffré sur ce téléphone. L’historique de synchronisation et les réglages restent sur ce téléphone. Vous pouvez arrêter à tout moment : supprimez l’association dans les réglages, révoquez les autorisations dans Santé Connect ou désinstallez l’application.\n\nCe que votre Nextcloud fait des données dépend de votre serveur et de l’application Health Check. Cette application ne fournit pas de conseils médicaux.</string>
+
+    <string name="pair_title">Connexion à votre Nextcloud</string>
+    <string name="pair_intro">Dans Nextcloud, ouvrez Health Check → Data → Android sync et créez un code d’association. Scannez-le ensuite ici.</string>
+    <string name="btn_scan">Scanner le code QR</string>
+    <string name="pair_or">ou collez le lien d’association, ou saisissez l’adresse du serveur et le jeton</string>
+    <string name="pair_link_label">Lien d’association ou adresse du serveur</string>
+    <string name="pair_token_label">Jeton d’accès (hc_…)</string>
+    <string name="pair_scan_hint">Visez le code QR affiché dans Health Check → Data → Android sync</string>
+    <string name="btn_connect">Se connecter</string>
+    <string name="pair_testing">Test de la connexion…</string>
+    <string name="pair_ok">Connecté. La première synchronisation commence.</string>
+    <string name="pair_ok_user">Connecté en tant que %1$s. La première synchronisation commence.</string>
+    <string name="cam_needed">La caméra sert uniquement à lire le code QR d’association.</string>
+    <string name="cam_denied">L’accès à la caméra a été refusé. Vous pouvez coller le lien d’association ou saisir le serveur et le jeton.</string>
+    <string name="set_unsafe">Autoriser le réseau local non sécurisé (http)</string>
+    <string name="set_unsafe_note">Uniquement pour un Nextcloud de votre réseau domestique sans HTTPS. Toute personne sur ce réseau pourrait lire les données en transit. L’application envoie sur chaque réseau rejoint par le téléphone. Dissocier désactive cette option. En cas de doute, laissez-la désactivée.</string>
+    <string name="pr_not_a_link">Ce n’est pas un lien d’association Health Check.</string>
+    <string name="pr_missing_server">L’adresse du serveur est manquante.</string>
+    <string name="pr_missing_token">Le jeton d’accès est manquant.</string>
+    <string name="pr_bad_token">Le jeton semble incorrect. Il commence par « hc_ » et se copie depuis Health Check → Data → Android sync.</string>
+    <string name="pr_bad_server">L’adresse du serveur n’est pas valide. Exemple : https://cloud.example.org</string>
+    <string name="pr_insecure">Seules les adresses HTTPS sont autorisées. Pour un réseau domestique sans HTTPS, activez d’abord « Autoriser le réseau local non sécurisé ».</string>
+
+    <string name="status_never">Pas encore synchronisé</string>
+    <string name="status_syncing">Synchronisation…</string>
+    <string name="status_queued">Démarrage…</string>
+    <string name="status_error">La dernière synchronisation a échoué</string>
+    <string name="status_rows">%1$d lignes envoyées</string>
+    <string name="status_last">Dernière synchro : %1$s</string>
+    <string name="status_next">Prochaine synchro vers %1$s</string>
+    <string name="status_next_unknown">Prochaine synchro : après la première</string>
+    <string name="status_total">%1$d lignes envoyées au total</string>
+    <string name="ring_desc">État de la synchronisation : %1$s</string>
+    <string name="btn_sync_now">Synchroniser</string>
+    <string name="fresh_title">Données les plus récentes par type</string>
+    <string name="fresh_none">rien envoyé pour l’instant</string>
+
+    <string name="hc_unavailable_title">Santé Connect n’est pas disponible</string>
+    <string name="hc_unavailable_body">Ce téléphone ne prend pas en charge Santé Connect (Android 9 ou plus récent est requis, et le fabricant doit le fournir).</string>
+    <string name="hc_update_title">Santé Connect doit être mis à jour</string>
+    <string name="hc_update_body_14">À partir d’Android 14, Santé Connect fait partie du système. Ouvrez ses paramètres et installez les mises à jour système ou Google Play en attente.</string>
+    <string name="hc_update_body_old">Sur Android 13 et antérieur, installez ou mettez à jour l’application Santé Connect depuis Google Play.</string>
+    <string name="btn_open_hc_settings">Ouvrir Santé Connect</string>
+    <string name="btn_open_play">Ouvrir Google Play</string>
+    <string name="perm_title">Autoriser l’accès à Santé Connect</string>
+    <string name="perm_body">Health Check Sync a besoin de lire ces types de données :</string>
+    <string name="perm_bg_title">Autoriser la lecture en arrière-plan</string>
+    <string name="perm_bg_body">Sans cette autorisation, la synchronisation automatique ne peut pas lire Santé Connect quand l’application est fermée. Touchez ci-dessous et autorisez l’accès aux données en arrière-plan.</string>
+    <string name="batt_title">Garder la synchronisation active</string>
+    <string name="batt_body">Certains téléphones arrêtent les applications en arrière-plan. Si les synchronisations disparaissent du journal, réglez l’utilisation de la batterie de cette application sur « Sans restriction ».</string>
+    <string name="btn_battery_settings">Paramètres de l’application</string>
+
+    <string name="log_title">Journal de synchronisation</string>
+    <string name="btn_clear_log">Effacer</string>
+    <string name="log_empty">Aucune synchronisation pour l’instant.</string>
+    <string name="log_manual">manuelle</string>
+    <string name="log_periodic">automatique</string>
+    <string name="log_ok">%1$d lignes en %2$d requêtes, %3$.1f s</string>
+
+    <string name="set_server">Serveur : %1$s</string>
+    <string name="set_interval">Synchroniser toutes les</string>
+    <string name="set_hours">%1$d h</string>
+    <string name="set_backfill">La première synchro remonte à</string>
+    <string name="set_days">%1$d jours</string>
+    <string name="set_backfill_note">S’applique à la première synchronisation après l’association. Le serveur accepte au plus 45 jours ; l’historique plus ancien vient du fichier d’export Santé Connect.</string>
+    <string name="set_wifi">Wi-Fi uniquement</string>
+    <string name="set_battery">Seulement si la batterie n’est pas faible</string>
+    <string name="set_metrics">Types de données à envoyer</string>
+    <string name="set_unpair">Dissocier et oublier le jeton</string>
+    <string name="set_about">Version %1$s · aucune analyse · AGPL-3.0-or-later</string>
+    <string name="unpair_title">Dissocier ce téléphone ?</string>
+    <string name="unpair_body">Le jeton est supprimé de ce téléphone et la synchronisation automatique s’arrête. Vous pouvez aussi révoquer le jeton dans Nextcloud. Les données déjà envoyées restent sur votre serveur.</string>
+    <string name="btn_unpair">Dissocier</string>
+
+    <string name="m_steps">Pas</string>
+    <string name="m_distance">Distance</string>
+    <string name="m_kcal">Calories actives</string>
+    <string name="m_floors">Étages gravis</string>
+    <string name="m_hr">Fréquence cardiaque</string>
+    <string name="m_rhr">Fréquence cardiaque au repos</string>
+    <string name="m_hrv">Variabilité de la fréquence cardiaque</string>
+    <string name="m_spo2">Oxygène dans le sang</string>
+    <string name="m_vo2">VO₂ max</string>
+    <string name="m_weight">Poids</string>
+    <string name="m_fat">Masse grasse</string>
+    <string name="m_bp">Tension artérielle</string>
+    <string name="m_glucose">Glycémie</string>
+    <string name="m_sleep">Sommeil</string>
+    <string name="m_workouts">Séances d’exercice</string>
+
+    <string name="err_not_paired">Ce téléphone n’est pas encore associé. Ouvrez les réglages et associez-le à votre Nextcloud.</string>
+    <string name="err_hc_unavailable">Santé Connect est absent ou doit être mis à jour.</string>
+    <string name="err_no_permission">L’accès à Santé Connect manque. Ouvrez l’onglet État et touchez « Autoriser l’accès ».</string>
+    <string name="err_no_bg_permission">Santé Connect n’a pas autorisé la lecture en arrière-plan. Ouvrez l’application une fois et autorisez l’accès aux données en arrière-plan.</string>
+    <string name="err_network">Pas de connexion à votre serveur. Une nouvelle tentative aura lieu automatiquement.</string>
+    <string name="err_tls">La connexion sécurisée a échoué (problème de certificat ou de HTTPS). Vérifiez l’adresse du serveur et son certificat.</string>
+    <string name="err_unauthorized">Le serveur n’accepte plus le jeton. Créez un nouveau code d’association dans Nextcloud et associez à nouveau.</string>
+    <string name="err_disabled">L’administrateur a désactivé les envois pour ce compte, ou la synchronisation Android est désactivée dans Health Check.</string>
+    <string name="err_too_large">Les données étaient trop volumineuses pour le serveur. L’application les découpe et réessaie.</string>
+    <string name="err_rate_limited">Le serveur demande de ralentir. L’application réessaiera plus tard.</string>
+    <string name="err_server">Le serveur a rencontré un problème. L’application réessaiera plus tard.</string>
+    <string name="err_bad_payload">Le serveur a refusé le format des données. Mettez à jour l’application Health Check et cette application.</string>
+    <string name="err_unsupported">Le serveur ne comprend pas cette version du protocole. Mettez à jour Health Check sur Nextcloud.</string>
+    <string name="err_unsafe_url">Cette adresse de serveur n’est pas autorisée : seul HTTPS est accepté. Les réglages permettent d’autoriser une adresse locale non sécurisée.</string>
+    <string name="err_other">Une erreur inattendue s’est produite.</string>
+
+    <string name="pair_destination">Vos données de santé seront envoyées à : %1$s</string>
+    <string name="pair_replaces">Cela remplace votre serveur actuel : %1$s</string>
+    <string name="log_paired">Associé à %1$s</string>
+    <string name="log_unpaired">Dissocié de %1$s</string>
+</resources>
