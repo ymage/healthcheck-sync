@@ -36,7 +36,7 @@ Android app does on top of it, for whoever maintains the server side.
 
 * First run: backfill N days (default 30, **max 45**: the server window), from local midnight.
 * Later runs: `since = min(last successful until - 2 h, start of yesterday)`; the cursor moves only after the server
-  accepted every part of a window (HTTP 2xx and `ok != false`).
+  accepted every part of a window (HTTP 2xx with a JSON body and `ok != false`).
 * 413: the part is halved and re-sent. 5xx / network: 3 tries (2 s, 4 s) inside the run, then WorkManager back-off
   (exponential, 1 min base). 401/403/400: not retried; shown in plain language in the log.
 * **429 is not retried inside a run**; the next WorkManager run continues from the cursor. A 365-day backfill cannot

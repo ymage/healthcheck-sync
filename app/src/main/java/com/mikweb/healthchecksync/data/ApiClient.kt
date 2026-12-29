@@ -1,6 +1,7 @@
 package com.mikweb.healthchecksync.data
 
 import com.mikweb.healthchecksync.BuildConfig
+import com.mikweb.healthchecksync.core.ApiResponse
 import com.mikweb.healthchecksync.core.HttpErrors
 import com.mikweb.healthchecksync.core.SyncErrorCode
 import com.mikweb.healthchecksync.core.SyncException
@@ -11,11 +12,6 @@ import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
 import java.net.URL
 import javax.net.ssl.SSLException
-
-data class ApiResponse(val status: Int, val body: JSONObject?, val raw: String) {
-    val ok get() = status in 200..299 && body?.optBoolean("ok", true) != false
-    val received get() = body?.optInt("received", 0) ?: 0
-}
 
 /** The only network code of the app: talks to the user's own Nextcloud, nothing else. */
 class ApiClient(
