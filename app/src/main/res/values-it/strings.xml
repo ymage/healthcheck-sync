@@ -32,7 +32,7 @@
     <string name="cam_needed">La fotocamera serve solo a leggere il codice QR di abbinamento.</string>
     <string name="cam_denied">Accesso alla fotocamera negato. Puoi incollare il link di abbinamento o inserire server e token.</string>
     <string name="set_unsafe">Consenti LAN non sicura (http)</string>
-    <string name="set_unsafe_note">Solo per una Nextcloud nella rete di casa senza HTTPS. Chiunque sia in quella rete potrebbe leggere i dati in transito. Nel dubbio lascia disattivato.</string>
+    <string name="set_unsafe_note">Solo per una Nextcloud nella rete di casa senza HTTPS. Chiunque sia in quella rete potrebbe leggere i dati in transito. L’app invia su qualsiasi rete a cui si collega il telefono. Rimuovere il collegamento disattiva questa opzione. Nel dubbio lascia disattivato.</string>
     <string name="pr_not_a_link">Questo non è un link di abbinamento di Health Check.</string>
     <string name="pr_missing_server">Manca l’indirizzo del server.</string>
     <string name="pr_missing_token">Manca il token di accesso.</string>

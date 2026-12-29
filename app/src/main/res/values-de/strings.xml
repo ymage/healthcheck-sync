@@ -32,7 +32,7 @@
     <string name="cam_needed">Die Kamera wird nur zum Lesen des Kopplungs-QR-Codes verwendet.</string>
     <string name="cam_denied">Kamerazugriff abgelehnt. Du kannst stattdessen den Kopplungslink einfügen oder Server und Token eingeben.</string>
     <string name="set_unsafe">Unsicheres LAN erlauben (http)</string>
-    <string name="set_unsafe_note">Nur für eine Nextcloud im Heimnetz ohne HTTPS. Jeder in diesem Netz könnte die Daten auf dem Weg mitlesen. Im Zweifel aus lassen.</string>
+    <string name="set_unsafe_note">Nur für eine Nextcloud im Heimnetz ohne HTTPS. Jeder in diesem Netz könnte die Daten auf dem Weg mitlesen. Die App sendet in jedem Netz, mit dem sich das Telefon verbindet. Entkoppeln schaltet dies aus. Im Zweifel aus lassen.</string>
     <string name="pr_not_a_link">Das ist kein Health-Check-Kopplungslink.</string>
     <string name="pr_missing_server">Die Serveradresse fehlt.</string>
     <string name="pr_missing_token">Das Zugriffstoken fehlt.</string>

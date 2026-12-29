@@ -32,7 +32,7 @@
     <string name="cam_needed">The camera is only used to read the pairing QR code.</string>
     <string name="cam_denied">Camera access was denied. You can paste the pairing link or type the server and token instead.</string>
     <string name="set_unsafe">Allow unsafe LAN (http)</string>
-    <string name="set_unsafe_note">Only for a Nextcloud in your home network without HTTPS. Anyone on that network could read the data in transit. Leave off if unsure.</string>
+    <string name="set_unsafe_note">Only for a Nextcloud in your home network without HTTPS. Anyone on that network could read the data in transit. The app sends on every network the phone joins. Unpairing turns this off. Leave off if unsure.</string>
     <string name="pr_not_a_link">This is not a Health Check pairing link.</string>
     <string name="pr_missing_server">The server address is missing.</string>
     <string name="pr_missing_token">The access token is missing.</string>

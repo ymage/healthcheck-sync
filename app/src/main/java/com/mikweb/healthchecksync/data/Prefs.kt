@@ -77,7 +77,7 @@ class Prefs private constructor(private val ctx: Context) {
     fun unpair() {
         val old = server
         secure.edit().clear().apply()
-        sp.edit().remove("cursor").remove("freshness").remove("lastSuccess").remove("lastRows").apply()
+        sp.edit().remove("cursor").remove("freshness").remove("lastSuccess").remove("lastRows").remove("unsafeLan").apply()
         addLog(event("unpair", old))
     }
 
