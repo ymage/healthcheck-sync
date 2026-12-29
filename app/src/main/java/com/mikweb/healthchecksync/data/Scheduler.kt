@@ -19,7 +19,7 @@ object Scheduler {
     /** [replace] true after a settings change (restarts the timer); false at app start (keeps the running schedule). */
     fun schedule(ctx: Context, s: PrefsState, replace: Boolean = true) {
         val wm = WorkManager.getInstance(ctx)
-        if (!s.paired) { wm.cancelUniqueWork(PERIODIC); return }
+        if (!s.paired) { wm.cancelUniqueWork(PERIODIC); wm.cancelUniqueWork(MANUAL); return }
         val c = Constraints.Builder()
             .setRequiredNetworkType(if (s.wifiOnly) NetworkType.UNMETERED else NetworkType.CONNECTED)
             .setRequiresBatteryNotLow(s.batteryNotLow)
@@ -33,14 +33,15 @@ object Scheduler {
         wm.enqueueUniquePeriodicWork(PERIODIC, if (replace) ExistingPeriodicWorkPolicy.UPDATE else ExistingPeriodicWorkPolicy.KEEP, req)
     }
 
-    fun syncNow(ctx: Context) {
+    /** [replace] true after a new pairing: a run still going for the old server must not swallow this one. */
+    fun syncNow(ctx: Context, replace: Boolean = false) {
         SyncEngine.markQueued()
         val req = OneTimeWorkRequestBuilder<SyncWorker>()
             .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
             .setInputData(workDataOf("trigger" to "manual"))
             .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
             .build()
-        WorkManager.getInstance(ctx).enqueueUniqueWork(MANUAL, ExistingWorkPolicy.KEEP, req)
+        WorkManager.getInstance(ctx).enqueueUniqueWork(MANUAL, if (replace) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.KEEP, req)
     }
 
     /** Next planned periodic run, when WorkManager knows it (epoch ms). */

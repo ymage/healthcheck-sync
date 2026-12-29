@@ -72,7 +72,11 @@ object SyncEngine {
         val metrics = Metric.entries.filter { st.enabled(it) && HcPermissions.granted(it, granted) }.toSet()
         if (metrics.isEmpty()) throw SyncException(SyncErrorCode.NO_PERMISSION)
 
-        val api = ApiClient(prefs.server, prefs.token, st.unsafeLan, prefs.useIndexPhp)
+        val server = prefs.server
+        val token = prefs.token
+        // unpaired or re-paired while this run was reading or sending: stop, and leave the new pairing's cursor alone
+        fun checkPairing() { if (prefs.server != server || prefs.token != token) throw SyncException(SyncErrorCode.NOT_PAIRED) }
+        val api = ApiClient(server, token, st.unsafeLan, prefs.useIndexPhp)
         val zone = ZoneId.systemDefault()
         val now = Instant.now()
         val windows = SyncPlanner.plan(now, st.cursorUntil?.let { Instant.ofEpochMilli(it) }, st.backfillDays, zone)
@@ -85,15 +89,18 @@ object SyncEngine {
             val data = reader.read(w, metrics)
             var windowRows = 0
             for (part in Chunker.split(data)) {
+                checkPairing()
                 windowRows += sendWithRetry(api, device, w, part)
                 chunks++
             }
             rows += windowRows
             progress(rows, chunks)
+            checkPairing()
             prefs.mergeFreshness(data.newestByMetric()) // only after the server accepted all parts of this window
             prefs.setCursor(w.until.toEpochMilli())
             _status.value = SyncStatus.Running(i + 1, windows.size, rows)
         }
+        checkPairing()
         if (windows.isEmpty()) prefs.setCursor(now.toEpochMilli())
         if (api.indexPhp) prefs.setUseIndexPhp(true)
         return SyncResult(true, rows, chunks, null, "")
