@@ -66,7 +66,7 @@ class Prefs private constructor(private val ctx: Context) {
     fun pair(server: String, token: String, useIndexPhp: Boolean = false) {
         secure.edit().putString("server", server).putString("token", token).putBoolean("useIndexPhp", useIndexPhp).apply()
         sp.edit().remove("cursor").apply() // a new server gets a fresh backfill
-        refresh()
+        addLog(event("pair", server))
     }
 
     fun setUseIndexPhp(v: Boolean) {
@@ -75,9 +75,10 @@ class Prefs private constructor(private val ctx: Context) {
     }
 
     fun unpair() {
+        val old = server
         secure.edit().clear().apply()
         sp.edit().remove("cursor").remove("freshness").remove("lastSuccess").remove("lastRows").apply()
-        refresh()
+        addLog(event("unpair", old))
     }
 
     fun update(block: SharedPreferences.Editor.() -> Unit) { sp.edit().apply(block).apply(); refresh() }
@@ -92,13 +93,16 @@ class Prefs private constructor(private val ctx: Context) {
         refresh()
     }
 
+    /** Pairing changes go in the same log, so a change of destination leaves a trace. */
+    private fun event(trigger: String, server: String) = LogEntry(System.currentTimeMillis(), true, 0, 0, 0, null, server, trigger)
+
     fun addLog(e: LogEntry) {
         val arr = JSONArray()
         arr.put(toJson(e))
         val old = JSONArray(sp.getString("log", "[]") ?: "[]")
         for (i in 0 until minOf(old.length(), 49)) arr.put(old.get(i))
         val ed = sp.edit().putString("log", arr.toString())
-        if (e.ok) {
+        if (e.ok && e.trigger != "pair" && e.trigger != "unpair") {
             ed.putLong("lastSuccess", e.ts).putInt("lastRows", e.rows)
                 .putLong("totalRows", sp.getLong("totalRows", 0L) + e.rows)
         }

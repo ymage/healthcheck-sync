@@ -3,6 +3,7 @@ package com.mikweb.healthchecksync.ui
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,7 +26,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        vm.handleLink(intent?.data)
+        // only a fresh launch carries a new link: recreation and "recents" would replay an old one
+        if (savedInstanceState == null && intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) vm.handleLink(intent.data)
         setContent { HcTheme { Root(vm) } }
     }
 
@@ -41,6 +43,8 @@ private fun Root(vm: AppViewModel) {
     val pending by vm.pendingLink.collectAsState()
     LifecycleResumeEffect(Unit) { vm.refreshHc(); onPauseOrDispose {} }
 
+    BackHandler(st.paired && pending != null) { vm.dismissLink() }
+
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         when {
             st.paired && pending == null -> MainTabs(vm)
@@ -48,8 +52,6 @@ private fun Root(vm: AppViewModel) {
             else -> PairScreen(vm, pending)
         }
     }
-    // the link is consumed once the pair screen got it
-    LaunchedEffect(pending, st.paired) { if (pending != null && st.paired) vm.consumePendingLink() }
 }
 
 @Composable

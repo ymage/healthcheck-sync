@@ -54,6 +54,11 @@ object UrlPolicy {
     }
 }
 
+private val secretPart = Regex("""(?<=hc_)[A-Za-z0-9]+""")
+
+/** Same length as the input, so the cursor position in a text field stays right. */
+fun maskToken(text: String): String = secretPart.replace(text) { "•".repeat(it.value.length) }
+
 object PairingParser {
     private val tokenRe = Regex("""^hc_[A-Za-z0-9]{16,128}$""")
 

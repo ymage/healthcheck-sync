@@ -27,7 +27,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.OffsetMapping
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.health.connect.client.HealthConnectClient
@@ -136,10 +140,12 @@ fun PairScreen(vm: AppViewModel, initialLink: String?) {
     var unsafe by remember { mutableStateOf(st.unsafeLan) }
     val isLink = link.trim().startsWith("healthcheck://", ignoreCase = true)
 
-    LaunchedEffect(initialLink) { if (!initialLink.isNullOrBlank()) { link = initialLink; vm.tryPair(initialLink, "", unsafe) } }
+    // a link only fills the form: nothing is contacted or stored until the user presses Connect
+    LaunchedEffect(initialLink) { if (!initialLink.isNullOrBlank()) link = initialLink }
+    val destination = (PairingParser.parseAny(link, token, unsafe, BuildConfig.DEBUG) as? PairingResult.Ok)?.pairing?.server
 
     if (scanning) {
-        QrScanner(onResult = { scanning = false; link = it; vm.tryPair(it, "", unsafe) }, onClose = { scanning = false })
+        QrScanner(onResult = { scanning = false; link = it; vm.resetPair() }, onClose = { scanning = false })
         return
     }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp).systemBarsPadding(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -152,14 +158,21 @@ fun PairScreen(vm: AppViewModel, initialLink: String?) {
         OutlinedTextField(
             value = link, onValueChange = { link = it; vm.resetPair() }, label = { Text(stringResource(R.string.pair_link_label)) },
             modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri), maxLines = 3,
+            visualTransformation = { TransformedText(AnnotatedString(maskToken(it.text)), OffsetMapping.Identity) },
         )
         if (!isLink) {
             OutlinedTextField(
                 value = token, onValueChange = { token = it; vm.resetPair() }, label = { Text(stringResource(R.string.pair_token_label)) },
                 modifier = Modifier.fillMaxWidth(), singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                visualTransformation = PasswordVisualTransformation(),
             )
         }
         SwitchRow(stringResource(R.string.set_unsafe), stringResource(R.string.set_unsafe_note), unsafe) { unsafe = it }
+        if (destination != null) {
+            Text(stringResource(R.string.pair_destination, destination), style = MaterialTheme.typography.titleMedium)
+            if (st.paired && destination != st.server) Text(stringResource(R.string.pair_replaces, st.server), color = MaterialTheme.colorScheme.error)
+        }
+        if (st.paired) OutlinedButton(onClick = { vm.dismissLink() }, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.btn_cancel)) }
         Button(onClick = { vm.tryPair(link, token, unsafe) }, enabled = ui !is PairUi.Testing, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
             if (ui is PairUi.Testing) { CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp); Spacer(Modifier.width(10.dp)); Text(stringResource(R.string.pair_testing)) }
             else Text(stringResource(R.string.btn_connect))
@@ -343,8 +356,10 @@ fun LogScreen(vm: AppViewModel) {
                 Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Icon(if (e.ok) Icons.Filled.CheckCircle else Icons.Filled.Warning, null, tint = if (e.ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error)
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(clock(ctx, e.ts) + " · " + stringResource(if (e.trigger == "manual") R.string.log_manual else R.string.log_periodic), style = MaterialTheme.typography.labelLarge)
-                        if (e.ok) Text(stringResource(R.string.log_ok, e.rows, e.chunks, e.durationMs / 1000.0))
+                        val event = when (e.trigger) { "pair" -> R.string.log_paired; "unpair" -> R.string.log_unpaired; else -> null }
+                        Text(if (event != null) clock(ctx, e.ts) else clock(ctx, e.ts) + " · " + stringResource(if (e.trigger == "manual") R.string.log_manual else R.string.log_periodic), style = MaterialTheme.typography.labelLarge)
+                        if (event != null) Text(stringResource(event, e.detail))
+                        else if (e.ok) Text(stringResource(R.string.log_ok, e.rows, e.chunks, e.durationMs / 1000.0))
                         else {
                             Text(errorText(e.code))
                             if (e.detail.isNotBlank()) Text(e.detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

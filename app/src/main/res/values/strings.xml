@@ -122,4 +122,9 @@
     <string name="err_unsupported">The server does not understand this version of the protocol. Please update Health Check on Nextcloud.</string>
     <string name="err_unsafe_url">This server address is not allowed: only HTTPS is accepted. In Settings you can allow an unsafe LAN address.</string>
     <string name="err_other">Something unexpected went wrong.</string>
+
+    <string name="pair_destination">Your health data will be sent to: %1$s</string>
+    <string name="pair_replaces">This replaces your current server: %1$s</string>
+    <string name="log_paired">Paired with %1$s</string>
+    <string name="log_unpaired">Unpaired from %1$s</string>
 </resources>

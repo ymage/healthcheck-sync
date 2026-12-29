@@ -48,8 +48,8 @@ Screenshots in `docs/screenshots/` are real emulator captures with synthetic dat
 ## Pair
 
 1. Nextcloud → **Health Check → Data → Android sync** → create a pairing code (QR).
-2. Open the app, read the short privacy note, tap **Scan QR code**. Alternatives: paste the `healthcheck://pair?...` link, or type the server (`https://cloud.example.org`, a `/nextcloud` sub-path is fine) and the token `hc_...`.
-3. The app calls the server's ping endpoint. Green banner = paired; the first sync starts at once.
+2. Open the app, read the short privacy note, tap **Scan QR code**. Alternatives: open or paste the `healthcheck://pair?...` link, or type the server (`https://cloud.example.org`, a `/nextcloud` sub-path is fine) and the token `hc_...`.
+3. Check the server address the app shows, then tap **Connect**. The app calls the server's ping endpoint. Green banner = paired; the first sync starts at once.
 
 ## Health Connect permissions
 

@@ -77,9 +77,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun acceptPrivacy() = prefs.update { putBoolean("privacy", true) }
 
-    fun consumePendingLink(): String? = pendingLink.value.also { pendingLink.value = null }
-
     fun resetPair() { pair.value = PairUi.Idle }
+
+    fun dismissLink() { pendingLink.value = null; resetPair() }
 
     /** Validates the input, calls the server's ping and stores the pairing only if it answers 200. */
     fun tryPair(linkOrServer: String, token: String, unsafeLan: Boolean) {
@@ -104,7 +104,11 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 }
             }
             pair.value = ui
-            if (ui is PairUi.Success) { Scheduler.schedule(ctx, prefs.state.value); syncNow() }
+            if (ui is PairUi.Success) {
+                pendingLink.value = null
+                Scheduler.schedule(ctx, prefs.state.value)
+                Scheduler.syncNow(ctx, replace = true)
+            }
         }
     }
 
@@ -122,5 +126,5 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
     fun clearLog() = prefs.clearLog()
 
-    fun handleLink(uri: Uri?) { if (uri != null && uri.scheme == "healthcheck") pendingLink.value = uri.toString() }
+    fun handleLink(uri: Uri?) { if (uri != null && uri.scheme == "healthcheck") { resetPair(); pendingLink.value = uri.toString() } }
 }
