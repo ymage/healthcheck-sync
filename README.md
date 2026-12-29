@@ -76,7 +76,7 @@ On the **Status** tab tap **Allow access** and allow all types you want. Also al
 ## Build
 
 ```bash
-export ANDROID_HOME=/path/to/android-sdk   # platform 36, build-tools 35/36, JDK 17
+export ANDROID_HOME=/path/to/android-sdk   # platform 37, build-tools 36, JDK 17
 ./gradlew testDebugUnitTest
 ./gradlew assembleDebug            # app/build/outputs/apk/debug/
 ./gradlew assembleRelease          # signed only if ~/.android-keys/healthcheck-sync.properties exists
