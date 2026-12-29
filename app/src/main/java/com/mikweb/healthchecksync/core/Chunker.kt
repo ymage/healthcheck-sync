@@ -23,7 +23,7 @@ object Chunker {
     private fun splitHourly(d: SyncData, maxRows: Int): List<SyncData> = listOf(
         d.copy(steps = emptyList(), distanceM = emptyList(), activeKcal = emptyList(), floors = emptyList()),
         SyncData(steps = d.steps), SyncData(distanceM = d.distanceM), SyncData(activeKcal = d.activeKcal), SyncData(floors = d.floors),
-    ).flatMap { part -> if (part.rowCount <= maxRows) listOf(part) else part.steps.chunked(maxRows).map { SyncData(steps = it) } }
+    ).flatMap { part -> if (part.rowCount <= maxRows || part.steps.isEmpty()) listOf(part) else part.steps.chunked(maxRows).map { SyncData(steps = it) } }
 
     /** Halves a list-based payload until it fits [maxBytes]; used after a 413 answer. */
     fun halve(d: SyncData): List<SyncData> {

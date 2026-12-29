@@ -84,6 +84,16 @@ class PlannerChunkTest {
         assertEquals(listOf(one), Chunker.halve(one))
     }
 
+    @Test fun halveKeepsEveryRowOfAMixedPayload() {
+        val t = Instant.ofEpochSecond(1_700_000_000L)
+        val d = SyncData(
+            heartRate = hr(100),
+            steps = List(100) { HourBucket(t, ZoneOffset.UTC, 1.0) },
+            sleep = List(400) { SleepSeg(t, ZoneOffset.UTC, t, ZoneOffset.UTC, "deep") },
+        )
+        assertEquals(d.rowCount, Chunker.halve(d).sumOf { it.rowCount })
+    }
+
     @Test fun rePlanIsIdempotentForSamePayload() {
         // same input -> byte-identical JSON, so a re-send is a pure repeat for the server
         val dev = DeviceInfo("P", "P", "A", "0")
