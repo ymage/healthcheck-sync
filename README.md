@@ -70,7 +70,7 @@ On the **Status** tab tap **Allow access** and allow all types you want. Also al
 
 * The server accepts data up to 45 days old: the first sync goes back at most 45 days (the setting says so). Older history: use the Health Connect export file with the server's import folder.
 * Heart rate is thinned to one value per minute; blood-pressure pulse and weight body-fat are not sent.
-* The release APK is not minified (R8 off, by design: simple and reproducible), so it is ~54 MB. Only arm64, armeabi-v7a and x86_64 are included.
+* The release APK is not minified (R8 off, by design: simple and reproducible), so it is ~39 MB. Only arm64, armeabi-v7a and x86_64 are included.
 * Not on Google Play. Updates are manual (download the new APK; same signing key).
 
 ## Build

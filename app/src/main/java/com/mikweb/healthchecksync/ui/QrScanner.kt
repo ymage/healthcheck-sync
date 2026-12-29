@@ -23,15 +23,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
-import com.google.mlkit.vision.barcode.BarcodeScannerOptions
-import com.google.mlkit.vision.barcode.BarcodeScanning
-import com.google.mlkit.vision.barcode.common.Barcode
-import com.google.mlkit.vision.common.InputImage
 import com.mikweb.healthchecksync.R
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicBoolean
+import zxingcpp.BarcodeReader
 
-/** Camera preview + bundled ML Kit QR model (works offline, no Play services download). Frames never leave the device. */
+/** Camera preview + zxing-cpp QR decoding, all on the device: nothing is downloaded or sent. */
 @Composable
 fun QrScanner(onResult: (String) -> Unit, onClose: () -> Unit) {
     val ctx = LocalContext.current
@@ -64,9 +61,10 @@ private fun CameraPreview(onResult: (String) -> Unit) {
     val owner = LocalLifecycleOwner.current
     val done = remember { AtomicBoolean(false) }
     val executor = remember { Executors.newSingleThreadExecutor() }
-    val scanner = remember { BarcodeScanning.getClient(BarcodeScannerOptions.Builder().setBarcodeFormats(Barcode.FORMAT_QR_CODE).build()) }
+    // tryInvert: light-on-dark codes, as a web page in dark mode may draw them
+    val reader = remember { BarcodeReader(BarcodeReader.Options(formats = setOf(BarcodeReader.Format.QR_CODE), tryRotate = true, tryInvert = true)) }
     val latest by rememberUpdatedState(onResult)
-    DisposableEffect(Unit) { onDispose { scanner.close(); executor.shutdown() } }
+    DisposableEffect(Unit) { onDispose { executor.shutdown() } }
 
     AndroidView(modifier = Modifier.fillMaxSize(), factory = { c ->
         val view = PreviewView(c)
@@ -76,14 +74,13 @@ private fun CameraPreview(onResult: (String) -> Unit) {
             val preview = Preview.Builder().build().also { it.surfaceProvider = view.surfaceProvider }
             val analysis = ImageAnalysis.Builder().setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST).build()
             analysis.setAnalyzer(executor) { proxy ->
-                val media = proxy.image
-                if (media == null || done.get()) { proxy.close(); return@setAnalyzer }
-                scanner.process(InputImage.fromMediaImage(media, proxy.imageInfo.rotationDegrees))
-                    .addOnSuccessListener { codes ->
-                        val text = codes.firstNotNullOfOrNull { it.rawValue?.takeIf { v -> v.startsWith("healthcheck://", true) } }
-                        if (text != null && done.compareAndSet(false, true)) view.post { latest(text) }
-                    }
-                    .addOnCompleteListener { proxy.close() }
+                proxy.use { frame ->
+                    if (done.get()) return@use
+                    // a frame the decoder cannot handle is skipped; the next one follows
+                    val text = runCatching { reader.read(frame) }.getOrDefault(emptyList())
+                        .firstNotNullOfOrNull { it.text?.takeIf { v -> v.startsWith("healthcheck://", true) } }
+                    if (text != null && done.compareAndSet(false, true)) view.post { latest(text) }
+                }
             }
             runCatching {
                 provider.unbindAll()
