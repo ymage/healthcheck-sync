@@ -6,6 +6,7 @@ import com.mikweb.healthchecksync.core.HttpErrors
 import com.mikweb.healthchecksync.core.SyncErrorCode
 import com.mikweb.healthchecksync.core.SyncException
 import com.mikweb.healthchecksync.core.UrlPolicy
+import com.mikweb.healthchecksync.core.readAtMost
 import org.json.JSONObject
 import java.io.IOException
 import java.net.HttpURLConnection
@@ -69,7 +70,7 @@ class ApiClient(
             val status = c.responseCode
             if (status in 300..399) throw SyncException(SyncErrorCode.OTHER, "HTTP $status redirect to ${c.getHeaderField("Location")}: use the final https address of your Nextcloud")
             val stream = if (status >= 400) c.errorStream else c.inputStream
-            val raw = stream?.bufferedReader()?.use { it.readText() }.orEmpty()
+            val raw = stream?.bufferedReader()?.use { it.readAtMost(65_536) }.orEmpty()
             val json = runCatching { JSONObject(raw) }.getOrNull()
             return ApiResponse(status, json, raw.take(500))
         } catch (e: SyncException) {
